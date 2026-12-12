@@ -17,11 +17,11 @@ Tôi đảm nhận vai trò nhóm trưởng, xây dựng và chốt phương án
 |---|---|---|
 | Đặng Anh Tuyền | 0–5 | Nhóm trưởng, phân chia công việc; phụ trách gán nhãn khúc 0–5 |
 | Nguyễn Cao Ngọc Đức | 5–10 | Cuboid và tracking trong khúc được giao |
-| Lê Trung Tá | 10–15 | Cuboid và tracking trong khúc được giao |
+| Lê Trung Tá | 10–15 | Cuboid và tracking; tổng hợp sổ quyết định và viết báo cáo nhóm |
 | Nguyễn Thanh Quang | 15–20 | Cuboid và tracking trong khúc được giao |
-| Trần Thọ Lâm | 20–24 | Cuboid và tracking; kiêm tổng hợp sổ, thống nhất gid, ghép, kiểm tra và báo cáo nhóm |
+| Trần Thọ Lâm | 20–24 | Cuboid và tracking; thống nhất gid, giữ sổ ID và kiểm chéo, ghép và kiểm tra kỹ thuật |
 
-Tôi thống nhất các frame gối là 5, 10, 15 và 20; quy định mỗi người bàn giao JSON hai phase, bản sao trong `goc/`, mô tả gid và ghi chú ca khó. Người gán chịu trách nhiệm sửa lỗi nhãn trong khúc của mình; Lâm phụ trách tổng hợp và xử lý việc ghép. Lâm có thể thực hiện khúc cuối sau khi rảnh, trước khi nhóm chốt bản ghép.
+Tôi thống nhất các frame gối là 5, 10, 15 và 20; quy định mỗi người bàn giao JSON hai phase, bản sao trong `goc/`, mô tả gid và ghi chú ca khó. Người gán chịu trách nhiệm sửa lỗi nhãn trong khúc của mình. Tôi phân phần tổng hợp tài liệu và kỹ thuật cho hai người để giảm tải: Tá giữ sổ quyết định và viết báo cáo nhóm; Lâm giữ sổ ID, biên bản kiểm chéo, ghép và kiểm tra kết quả. Lâm gửi Tá số liệu bất đồng trước/sau và kết quả kiểm tra để hoàn thiện báo cáo. Lâm có thể thực hiện khúc cuối sau khi rảnh, trước khi nhóm chốt bản ghép.
 
 ## 3. Đóng góp và kết quả cá nhân
 
