@@ -15,7 +15,7 @@ STT của cả 5 người khớp với tên tệp cá nhân `1.json` đến `5.j
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | Đặng Anh Tuyền | 03039 | 26ai.tuyenda@vinuni.edu.vn | 0–5 | Gán cuboid và tracking độc lập |
+|   1 | Đặng Anh Tuyền | 03039 | 26ai.tuyenda@vinuni.edu.vn | 0–5 | Nhóm trưởng, phân chia công việc; phụ trách cuboid và tracking khúc 0–5 |
 |   2 | Nguyễn Cao Ngọc Đức | 03178 | 26ai.ducncn@vinuni.edu.vn | 5–10 | Gán cuboid và tracking độc lập |
 |   3 | Lê Trung Tá | 03213 | ... | 10–15 | Gán cuboid và tracking độc lập |
 |   4 | Nguyễn Thanh Quang | 03083 | 26ai.quangnt@vinuni.edu.vn | 15–20 | Gán cuboid và tracking độc lập |
