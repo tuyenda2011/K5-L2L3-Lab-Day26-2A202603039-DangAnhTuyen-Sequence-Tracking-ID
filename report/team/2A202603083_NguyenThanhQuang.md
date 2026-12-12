@@ -11,7 +11,7 @@
 
 ## 2. Phần việc phụ trách
 
-Thực hiện trên Task 3 / Job 3 cho Phase 1 và Task 4 / Job 4 tạo từ backup gốc cho Phase 2. Phân tích camera và LiDAR, ghi nhãn cuboid 3D, gắn track và `gid`, sau đó kiểm tra JSON xuất ra. Dữ liệu được rà soát bằng camera, point cloud và các hình chiếu BEV, Top, Side, Front.
+Thực hiện trên Task 3 / Job 3 cho Phase 1 và Task 4 / Job 4 tạo từ backup gốc cho Phase 2. Tôi tự gán thủ công cuboid 3D trên CVAT bằng cách phân tích camera và LiDAR, gắn track và `gid`, sau đó kiểm tra JSON xuất ra. Dữ liệu được rà soát bằng camera, point cloud và các hình chiếu BEV, Top, Side, Front.
 
 ## 3. Đóng góp cụ thể
 
@@ -37,8 +37,10 @@ Các xe và nhóm người đi bộ có điểm LiDAR đủ ngưỡng, nhưng ng
 
 ## 6. Kết quả rà soát bổ sung
 
-- Đối chiếu bản sao JSON cá nhân với bản xuất annotation chính thức của Task 3 và Task 4: số lượng cuboid, Track, keyframe, lớp và thuộc tính khớp sau khi quy đổi định dạng.
-- Task 3 có 39 cuboid và không có Track. Task 4 có 7 Track, 41 keyframe và GID cục bộ từ 1 đến 7.
-- Sáu frame 15–20 có dữ liệu camera liên kết và point cloud. Point cloud có các trường XYZ và intensity. Không tìm thấy thông số nội tại camera, ngoại tại camera hoặc ma trận biến đổi LiDAR–camera; vì vậy chưa xác minh được phép chiếu hay liên kết camera–LiDAR.
-- Checker Phase 1 báo 12 lỗi và Phase 2 báo 25 lỗi, tập trung ở hồ sơ nhóm và dữ liệu các thành viên khác còn thiếu. Không có lỗi cấu trúc trên hai JSON cá nhân số 4 trong lần chạy này.
-- Không sửa bốn JSON cá nhân hoặc bản gốc trong lần rà soát bổ sung; số liệu baseline nêu trên được giữ nguyên. Việc đối chiếu GID tại frame gối với thành viên 3 và 5 vẫn chờ dữ liệu của hai khúc.
+- Đã fetch `origin/main` tới `48ce562` và đọc `nop_bai/p1/2.json` trên main để đối chiếu định dạng. Tệp đó dùng `label` và thuộc tính `name`; không sao chép annotation.
+- Đã xuất backup chính thức từ CVAT Task 3 và Task 4, lưu ngoài repo tại `D:\day26\member4-cvat-backups-20261212\`. Task 3 có 39 cuboid Shape, 0 Track; Task 4 có 7 Track, 41 keyframe. Sau khi đổi ID API sang tên theo schema Task, nhãn, hình học, source metadata và GID khớp giữa annotation API và backup. Mapping đầy đủ (label ID / attribute spec ID theo thứ tự `occlusion`, `truncated`, `uncertain`, `gid`): Task 3 Car 11/16–19, Van 12/20–23, Truck 13/24–27, Pedestrian 14/28–31, Cyclist 15/32–35; Task 4 Car 16/36–39, Van 17/40–43, Truck 18/44–47, Pedestrian 19/48–51, Cyclist 20/52–55. Task 4 có GID 1–7.
+- Phát hiện chênh lệch giá trị thuộc tính: trong API annotation và bốn JSON cá nhân, `truncated`/`uncertain` có giá trị `khÃ´ng`; trong backup chính thức giá trị là `không`. Chênh lệch xuất hiện ở 39 cuboid và 41 keyframe, hai thuộc tính mỗi khối. Tôi xác nhận các cuboid và Track trong phần việc của mình được tự gán thủ công trên CVAT. JSON vẫn ghi `source: auto`; riêng metadata này không xác định được công cụ nào tạo annotation.
+- Đã chạy `doc()` và `khoi()` từ `tools/ghep.py` trên bản sao riêng của cả bốn JSON cá nhân. `doc()` đọc được cả bốn; `khoi()` đều lỗi `KeyError: 'label'` vì JSON dùng `label_id`/`spec_id`, còn hàm ghép đang cần `label`/`name`. Do lỗi này chưa tạo được đầu ra ghép và chưa xác nhận việc bảo toàn Track/GID sau ghép. Không dùng dữ liệu lặp hoặc annotation giả để thử ghép.
+- Checker chính thức nhóm 5 chạy với UTF-8: Phase 1 **CHƯA ĐẠT, 12 lỗi**; Phase 2 **CHƯA ĐẠT, 25 lỗi**. Các lỗi hiển thị tập trung ở hồ sơ nhóm và tệp của thành viên khác còn thiếu; kết quả này không chứng minh bốn JSON cá nhân ghép được. Mỗi phase có hai cảnh báo ZIP backup ngoài `cvat/`; không đưa các ZIP vào repo.
+- Chất lượng cuboid bằng quan sát camera/point cloud, phép chiếu camera–LiDAR và seam với thành viên 3/5 chưa được xác minh lại trong đợt rà soát kỹ thuật này. Việc đối chiếu seam vẫn chờ JSON của hai khúc đó.
+- Không sửa bốn JSON cá nhân hoặc bản gốc trong `goc/`. Do Phase 1 có thể đã qua checkpoint đóng băng, cách xử lý schema và chênh lệch thuộc tính đang chờ Lead xác nhận trên PR #1.
